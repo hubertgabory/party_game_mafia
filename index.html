@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Party App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="box">
+
+        <div id="loginBox">
+            <p>Enter your name:</p>
+            <input id="usernameInput" placeholder="e.g. John" autofocus>
+
+            <p>Enter your password:</p>
+            <input id="passwordInput" type="password" placeholder="password">
+
+            <button onclick="login()">Log in</button>
+        </div>
+
+        <div id="userPanel">
+
+            <div class="userHeader">
+                <img id="userImg" src="default.jpg" alt="avatar" onclick="openProfile()">
+                <div id="usersIcon" onclick="openUsersList()">👥</div>
+                <h3>🐱 <span id="userDisplay"></span></h3>
+            </div>
+
+            <div class="buttons-row">
+                <button onclick="reloadUserData()">🔄 Refresh</button>
+                <button onclick="openChat()">💬 Chat</button>
+                <button id="mafiaChatBtn" onclick="openMafiaChat()" style="display:none;">🕵️ Mafia</button>
+                <button id="mafiaVotingBtn" onclick="openMafiaVoting()" style="display:none;">🗳️ Mafia Vote</button>
+                <button onclick="openVoting()">🗳️ Vote</button>
+                <button onclick="openGameStatus()">📊 Status</button>
+                <button onclick="openQuizzes()">📝 Quizzes</button>
+                <button id="adminPanelBtn" onclick="openAdminPanel()" style="display:none;">👑 Admin</button>
+                <button class="btn-danger" onclick="logout()">🚪 Log out</button>
+            </div>
+
+            <div class="content-area">
+
+                <div id="chatBox" class="chatBox">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <span style="font-size:12px; color:#888;">💬 Chat</span>
+                        <span id="chatStatus" style="font-size:11px; color:#22c55e;">● Online</span>
+                    </div>
+                    <div id="messages"></div>
+                    <div class="input-row">
+                        <input id="msgInput" placeholder="Type a message…">
+                        <button onclick="sendMsg()">Send</button>
+                    </div>
+                </div>
+
+                <div id="mafiaChatBox">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <h3 style="margin:0;">🕵️ Mafia Chat</h3>
+                        <span id="mafiaChatStatus" style="font-size:11px; color:#22c55e;">● Online</span>
+                    </div>
+                    <div id="mafiaMessages"></div>
+                    <div class="input-row">
+                        <input id="mafiaMsgInput" placeholder="Type a message…">
+                        <button onclick="sendMafiaMsg()">Send</button>
+                        <button class="btn-close-mafia" onclick="closeMafiaChat()">✕ Close</button>
+                    </div>
+                </div>
+
+                <div id="profileBox">
+                    <h3>👤 User Profile</h3>
+                    <img id="profileImg" src="default.jpg" alt="avatar">
+                    <p><b>User:</b> <span id="profileUser"></span></p>
+                    <p><b>Role:</b> <span id="profileRole"></span></p>
+                    <p><b>Points:</b> <span id="profilePoints"></span></p>
+                    <p><b>Description:</b></p>
+                    <div id="profileDescription"></div>
+                    <p><b>Achievements:</b></p>
+                    <ul id="profileAchievements"></ul>
+
+                    <button id="editDescriptionBtn" onclick="editDescription()" style="width:100%;">
+                        ✏️ Edit description
+                    </button>
+
+                    <div id="descriptionEditor" style="display:none;">
+                        <textarea id="descriptionInput" rows="3"></textarea>
+                        <div class="btn-row">
+                            <button class="btn-save" onclick="saveDescription()">✔ Save</button>
+                            <button class="btn-discard" onclick="cancelDescription()">✖ Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="usersBox">
+                    <h3>👥 User List</h3>
+                    <p style="font-size:11px; color:#888; margin-bottom:4px;">Click a name to view profile</p>
+                    <div id="usersList"></div>
+                </div>
+
+                <div id="votingBox">
+                    <h3>🗳️ Citizen Vote</h3>
+                    <p class="voting-subtitle">Select a candidate and cast your vote</p>
+
+                    <div id="candidatesList"></div>
+
+                    <div class="voting-actions">
+                        <button id="voteSubmitBtn" onclick="submitVote()">
+                            🗳️ Cast vote
+                        </button>
+                        <button class="btn-close" onclick="closeVoting()">
+                            ✕ Close
+                        </button>
+                    </div>
+
+                    <div id="votingResult"></div>
+                </div>
+
+                <div id="mafiaVotingBox">
+                    <h3>🕵️ Mafia Vote</h3>
+                    <p class="voting-subtitle">Select a target and cast your vote</p>
+
+                    <div id="mafiaCandidatesList"></div>
+
+                    <div class="voting-actions">
+                        <button id="mafiaVoteSubmitBtn" onclick="submitMafiaVote()">
+                            🗳️ Cast mafia vote
+                        </button>
+                        <button class="btn-close" onclick="closeMafiaVoting()">
+                            ✕ Close
+                        </button>
+                    </div>
+
+                    <div id="mafiaVotingResult"></div>
+                </div>
+
+                <div id="gameStatusBox" style="display:none; flex-direction:column; flex:1; min-height:0; padding:6px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h3 style="margin:0;">📊 Game Status</h3>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span id="gameStatusRefreshInfo" style="font-size:10px; color:#94a3b8;">Refreshing every 10s</span>
+                            <span id="gameStatusTime" style="font-size:11px; color:#888;"></span>
+                        </div>
+                    </div>
+
+                    <div style="background:#f8fafc; border-radius:12px; padding:10px 14px; margin-bottom:8px; border:1px solid #eef2f6;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:600; font-size:14px;">⚰️ Eliminations</span>
+                            <span id="eliminationCount" style="font-size:13px; color:#64748b;">0</span>
+                        </div>
+                        <div id="eliminationList" style="margin-top:6px; overflow-y:auto; max-height:200px;"></div>
+                    </div>
+
+                    <div style="background:#f8fafc; border-radius:12px; padding:10px 14px; margin-bottom:8px; border:1px solid #eef2f6;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <span style="font-weight:600; font-size:14px;">👥 Players</span>
+                            <span id="aliveCount" style="font-size:13px; color:#22c55e;">● Alive: 0</span>
+                        </div>
+                        <div id="aliveList" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;"></div>
+                    </div>
+
+                    <div style="background:#f8fafc; border-radius:12px; padding:10px 14px; margin-bottom:8px; border:1px solid #eef2f6;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:600; font-size:14px;">⏱️ Cooldowns</span>
+                        </div>
+                        <div id="cooldownList" style="margin-top:4px; font-size:13px;"></div>
+                    </div>
+
+                    <div id="gameOverMessage" style="display:none; background:#fef2f2; border-radius:12px; padding:12px 16px; border:1px solid #fecaca; text-align:center; font-weight:600; font-size:15px; margin-top:4px;"></div>
+
+                    <button id="refreshGameStatusBtn" onclick="refreshGameStatus()" style="margin-top:8px; padding:10px; border:none; border-radius:40px; background:#3b82f6; color:white; font-weight:600; font-size:14px; cursor:pointer; transition:background 0.2s;">
+                        🔄 Refresh status
+                    </button>
+                </div>
+
+                <div id="adminPanelBox" style="display:none; flex-direction:column; flex:1; min-height:0; padding:4px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <h3 style="margin:0; font-size:15px;">👑 Admin Panel</h3>
+                        <button onclick="closeAdminPanel()" style="padding:2px 10px; border:none; border-radius:6px; background:#ef4444; color:white; cursor:pointer; font-size:12px;">✕ Close</button>
+                    </div>
+
+                    <div style="display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+                        <button onclick="clearEliminationHistory()" style="flex:1; padding:4px 8px; border:none; border-radius:6px; background:#ef4444; color:white; cursor:pointer; font-size:12px; font-weight:600;">
+                            🗑️ Clear elimination history
+                        </button>
+                    </div>
+
+                    <div style="flex:1; overflow-y:auto; border:1px solid #eef2f6; border-radius:8px; padding:6px 8px; background:#f8fafc;">
+                        <div id="adminUserList"></div>
+                    </div>
+
+                    <div id="adminMessage" style="margin-top:4px; padding:4px 8px; border-radius:6px; display:none; font-size:12px;"></div>
+                </div>
+
+                <div id="quizBox" style="display:none; flex-direction:column; flex:1; min-height:0; padding:6px 0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <h3 style="margin:0; font-size:16px;">📝 Quizzes</h3>
+                        <span id="quizStatusInfo" style="font-size:10px; color:#94a3b8;"></span>
+                    </div>
+
+                    <div id="adminQuizControls" style="display:none; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+                        <button onclick="resetAllQuizzes()" style="flex:1; padding:4px 8px; border:none; border-radius:6px; background:#ef4444; color:white; cursor:pointer; font-size:11px; font-weight:600;">
+                            🔄 Deactivate all
+                        </button>
+                        <button onclick="activateAllQuizzes()" style="flex:1; padding:4px 8px; border:none; border-radius:6px; background:#22c55e; color:white; cursor:pointer; font-size:11px; font-weight:600;">
+                            ✅ Activate all
+                        </button>
+                    </div>
+
+                    <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+                        <div style="background:#f8fafc; border-radius:12px; padding:12px 14px; border:1px solid #eef2f6;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                                <div>
+                                    <span style="font-weight:600; font-size:14px;">🎯 Quiz 1</span>
+                                    <span id="quiz1Status" style="font-size:11px; color:#94a3b8; margin-left:6px;">(🔒 inactive)</span>
+                                </div>
+                                <div style="display:flex; gap:4px;">
+                                    <a id="quiz1Link" href="#" target="_blank" rel="noopener noreferrer" style="padding:4px 12px; border-radius:6px; background:#94a3b8; color:white; text-decoration:none; font-size:12px; cursor:default; pointer-events:none; opacity:0.6;">
+                                        🚀 Go to quiz
+                                    </a>
+                                    <button id="quiz1Toggle" onclick="toggleQuiz('quiz1')" style="display:none; padding:4px 10px; border:none; border-radius:6px; background:#3b82f6; color:white; cursor:pointer; font-size:11px;">
+                                        🔓 Activate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8fafc; border-radius:12px; padding:12px 14px; border:1px solid #eef2f6;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                                <div>
+                                    <span style="font-weight:600; font-size:14px;">🎯 Quiz 2</span>
+                                    <span id="quiz2Status" style="font-size:11px; color:#94a3b8; margin-left:6px;">(🔒 inactive)</span>
+                                </div>
+                                <div style="display:flex; gap:4px;">
+                                    <a id="quiz2Link" href="#" target="_blank" rel="noopener noreferrer" style="padding:4px 12px; border-radius:6px; background:#94a3b8; color:white; text-decoration:none; font-size:12px; cursor:default; pointer-events:none; opacity:0.6;">
+                                        🚀 Go to quiz
+                                    </a>
+                                    <button id="quiz2Toggle" onclick="toggleQuiz('quiz2')" style="display:none; padding:4px 10px; border:none; border-radius:6px; background:#3b82f6; color:white; cursor:pointer; font-size:11px;">
+                                        🔓 Activate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8fafc; border-radius:12px; padding:12px 14px; border:1px solid #eef2f6;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                                <div>
+                                    <span style="font-weight:600; font-size:14px;">🎯 Quiz 3</span>
+                                    <span id="quiz3Status" style="font-size:11px; color:#94a3b8; margin-left:6px;">(🔒 inactive)</span>
+                                </div>
+                                <div style="display:flex; gap:4px;">
+                                    <a id="quiz3Link" href="#" target="_blank" rel="noopener noreferrer" style="padding:4px 12px; border-radius:6px; background:#94a3b8; color:white; text-decoration:none; font-size:12px; cursor:default; pointer-events:none; opacity:0.6;">
+                                        🚀 Go to quiz
+                                    </a>
+                                    <button id="quiz3Toggle" onclick="toggleQuiz('quiz3')" style="display:none; padding:4px 10px; border:none; border-radius:6px; background:#3b82f6; color:white; cursor:pointer; font-size:11px;">
+                                        🔓 Activate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="loadQuizStatus()" style="margin-top:8px; padding:6px; border:none; border-radius:40px; background:#3b82f6; color:white; font-weight:600; font-size:12px; cursor:pointer; transition:background 0.2s;">
+                        🔄 Refresh quiz status
+                    </button>
+                </div>
+
+                <div id="otherProfileBox" style="display:none; flex-direction:column; flex:1; min-height:0; overflow-y:auto; padding:4px 0; gap:4px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                        <h3 style="margin:0;">👤 User Profile</h3>
+                        <button onclick="closeOtherProfile()" style="padding:2px 10px; border:none; border-radius:6px; background:#95a5a6; color:white; cursor:pointer; font-size:12px;">✕ Close</button>
+                    </div>
+                    <img id="otherProfileImg" src="default.jpg" alt="avatar" style="display:block; margin:0 auto 6px; border-radius:50%; border:2px solid #ddd; width:80px; height:80px; object-fit:cover;">
+                    <p><b>User:</b> <span id="otherProfileUser"></span></p>
+                    <p><b>Points:</b> <span id="otherProfilePoints"></span></p>
+                    <p><b>Description:</b></p>
+                    <div id="otherProfileDescription" style="background:#f8f8f8; padding:6px 10px; border-radius:6px; border:1px solid #eee; min-height:30px; margin:2px 0;"></div>
+                    <p><b>Achievements:</b></p>
+                    <ul id="otherProfileAchievements" style="padding-left:20px; margin:2px 0;"></ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

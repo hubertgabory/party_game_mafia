@@ -1,0 +1,1090 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #f2f2f2;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    margin: 0;
+}
+
+.box {
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    height: 90vh;
+    max-height: 90vh;
+    min-height: 500px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+body.keyboard-open.chat-active .box {
+    height: 50vh;
+    max-height: 50vh;
+    min-height: 300px;
+    margin-top: 5vh;
+    border-radius: 12px;
+    transform: translateY(5vh);
+}
+
+body.keyboard-open.profile-active .box {
+    height: 65vh;
+    max-height: 65vh;
+    min-height: 350px;
+    margin-top: 3vh;
+    border-radius: 12px;
+    transform: translateY(2vh);
+}
+
+#userPanel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.userHeader {
+    position: relative;
+    flex-shrink: 0;
+    min-height: 45px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 4px;
+}
+
+#userImg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ddd;
+}
+
+#usersIcon {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.userHeader h3 {
+    margin: 0;
+    padding-top: 4px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.buttons-row {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    margin: 2px 0 4px 0;
+}
+
+.buttons-row button {
+    font-size: 10px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    transition: background 0.15s;
+    flex: 0 1 auto;
+    min-width: 45px;
+    min-height: 32px;
+}
+
+.buttons-row button:hover {
+    background: #eaeaea;
+}
+
+.buttons-row .btn-danger {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.buttons-row .btn-danger:hover {
+    background: #fde8e8;
+}
+
+.content-area {
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#messages {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #fafafa;
+}
+
+.msg {
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.chatBox .input-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+    background: white;
+    z-index: 10;
+    position: relative;
+}
+
+.chatBox .input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    min-height: 44px;
+    background: white;
+}
+
+.chatBox .input-row button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.chatBox .input-row button:hover {
+    background: #2980b9;
+}
+
+#mafiaChatBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#mafiaChatBox h3 {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+
+#mafiaMessages {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px 8px;
+    background: #fafafa;
+}
+
+#mafiaChatBox .input-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+    background: white;
+    z-index: 10;
+    position: relative;
+}
+
+#mafiaChatBox .input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    min-width: 80px;
+    min-height: 44px;
+    background: white;
+}
+
+#mafiaChatBox .input-row button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2ecc71;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+#mafiaChatBox .input-row button:hover {
+    background: #27ae60;
+}
+
+#mafiaChatBox .input-row .btn-close-mafia {
+    background: #95a5a6;
+}
+
+#mafiaChatBox .input-row .btn-close-mafia:hover {
+    background: #7f8c8d;
+}
+
+#profileBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 0;
+    gap: 4px;
+}
+
+#profileBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#profileBox img {
+    display: block;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+#profileBox p {
+    margin: 2px 0;
+}
+
+#profileBox ul {
+    padding-left: 20px;
+    margin: 2px 0;
+}
+
+#profileDescription {
+    background: #f8f8f8;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    min-height: 30px;
+    margin: 2px 0;
+}
+
+#descriptionEditor {
+    margin-top: 6px;
+    background: white;
+    z-index: 10;
+    position: relative;
+    padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+#descriptionEditor textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    font-size: 16px;
+    min-height: 80px;
+}
+
+#descriptionEditor .btn-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+#descriptionEditor .btn-row button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px;
+    flex: 1;
+}
+
+#descriptionEditor .btn-row .btn-save {
+    background: #2ecc71;
+    color: white;
+}
+
+#descriptionEditor .btn-row .btn-save:hover {
+    background: #27ae60;
+}
+
+#descriptionEditor .btn-row .btn-discard {
+    background: #e74c3c;
+    color: white;
+}
+
+#descriptionEditor .btn-row .btn-discard:hover {
+    background: #c0392b;
+}
+
+#usersBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+#usersBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}
+
+#usersList {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: #fafafa;
+}
+
+#usersList div {
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#loginBox {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    padding: 10px 0;
+}
+
+#loginBox p {
+    margin: 6px 0 2px 0;
+    font-weight: 600;
+}
+
+#loginBox input {
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    width: 100%;
+    min-height: 44px;
+}
+
+#loginBox button {
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+    min-height: 44px;
+}
+
+#loginBox button:hover {
+    background: #2980b9;
+}
+
+#votingBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#votingBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.voting-subtitle {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    flex-shrink: 0;
+    margin: 2px 0 4px 0;
+}
+
+#candidatesList {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: #fafafa;
+    margin: 6px 0;
+}
+
+.candidate-item {
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+}
+
+.candidate-item:hover {
+    background: #f5f5f5 !important;
+}
+
+.candidate-item.selected {
+    border-color: #e67e22 !important;
+    background: #fef9f0 !important;
+}
+
+.candidate-item .candidate-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.candidate-item .candidate-circle {
+    font-size: 18px;
+    color: #ddd;
+}
+
+.voting-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+#voteSubmitBtn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e67e22;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px;
+}
+
+#voteSubmitBtn:hover:not(:disabled) {
+    background: #d35400;
+}
+
+#voteSubmitBtn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+.voting-actions .btn-close {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #95a5a6;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px;
+}
+
+.voting-actions .btn-close:hover {
+    background: #7f8c8d;
+}
+
+#votingResult {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #f0f9ff;
+    border: 1px solid #b8e0ff;
+    display: none;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 6px;
+}
+
+.mb-1 {
+    margin-bottom: 6px;
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+#mafiaVotingBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#mafiaVotingBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#mafiaVotingBox .voting-subtitle {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    flex-shrink: 0;
+    margin: 2px 0 4px 0;
+}
+
+#mafiaCandidatesList {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: #fafafa;
+    margin: 6px 0;
+}
+
+.mafia-candidate-item {
+    padding: 10px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+}
+
+.mafia-candidate-item:hover {
+    background: #f5f5f5 !important;
+}
+
+.mafia-candidate-item.selected {
+    border-color: #e67e22 !important;
+    background: #fef9f0 !important;
+}
+
+.mafia-candidate-item .candidate-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mafia-candidate-item .candidate-circle {
+    font-size: 18px;
+    color: #ddd;
+}
+
+#mafiaVoteSubmitBtn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e67e22;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px;
+}
+
+#mafiaVoteSubmitBtn:hover:not(:disabled) {
+    background: #d35400;
+}
+
+#mafiaVoteSubmitBtn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+#mafiaVotingResult {
+    margin-top: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #f0f9ff;
+    border: 1px solid #b8e0ff;
+    display: none;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+#mafiaVotingBox .voting-actions .btn-close {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #95a5a6;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 44px;
+}
+
+#mafiaVotingBox .voting-actions .btn-close:hover {
+    background: #7f8c8d;
+}
+
+#gameStatusBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#gameStatusBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 15px;
+    margin: 0;
+}
+
+#gameStatusBox > div {
+    margin-bottom: 4px !important;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+    background: #f8fafc !important;
+    border: 1px solid #eef2f6 !important;
+}
+
+#eliminationList {
+    max-height: 90px;
+    overflow-y: auto;
+    min-height: 28px;
+    padding-right: 4px;
+    margin-top: 3px;
+}
+
+#eliminationList::-webkit-scrollbar {
+    width: 4px;
+}
+
+#eliminationList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+#eliminationList::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+#eliminationList::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+#gameStatusBox .elimination-item {
+    padding: 2px 0;
+    font-size: 12px;
+    color: #475569;
+    border-bottom: 1px solid #eef2f6;
+}
+
+#gameStatusBox .elimination-item:last-child {
+    border-bottom: none;
+}
+
+#gameStatusBox .elimination-item .time {
+    color: #94a3b8;
+    font-size: 10px;
+    margin-right: 6px;
+    display: inline-block;
+    min-width: 50px;
+}
+
+#gameStatusBox .alive-tag {
+    display: inline-block;
+    background: #eef2f6;
+    padding: 1px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #1e293b;
+    margin: 1px 2px;
+}
+
+#gameStatusBox .cooldown-item {
+    padding: 1px 0;
+    font-size: 12px;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+}
+
+#gameStatusBox .cooldown-item .label {
+    font-weight: 500;
+}
+
+#gameStatusBox .cooldown-item .value {
+    color: #64748b;
+}
+
+#gameStatusBox .cooldown-item .value.active {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+#gameStatusBox .cooldown-item .value.inactive {
+    color: #22c55e;
+}
+
+#gameOverMessage {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+    margin-top: 2px !important;
+    border-radius: 8px !important;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    color: #991b1b !important;
+}
+
+#refreshGameStatusBtn {
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 40px;
+    background: #3b82f6;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+    min-height: 44px;
+}
+
+#refreshGameStatusBtn:hover {
+    background: #2563eb;
+}
+
+#refreshGameStatusBtn:active {
+    transform: scale(0.97);
+}
+
+#gameStatusBox .section-label {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#gameStatusBox .section-count {
+    font-size: 12px;
+    color: #64748b;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+#gameOverMessage {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+#quizBox {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 0;
+}
+
+#quizBox h3 {
+    text-align: center;
+    flex-shrink: 0;
+}
+
+#quizBox .quiz-item {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border: 1px solid #eef2f6;
+    transition: border-color 0.2s;
+}
+
+#quizBox .quiz-item.active {
+    border-color: #22c55e;
+}
+
+#quizBox .quiz-item .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#quizBox .quiz-item .quiz-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#quizBox .quiz-item .quiz-status {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-left: 6px;
+}
+
+#quizBox .quiz-item .quiz-status.active {
+    color: #22c55e;
+}
+
+#quizBox .quiz-item .quiz-status.inactive {
+    color: #94a3b8;
+}
+
+#quizBox .quiz-item .quiz-link {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #94a3b8;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: background 0.2s;
+    min-height: 32px;
+}
+
+#quizBox .quiz-item .quiz-link.active {
+    background: #22c55e;
+    cursor: pointer;
+    pointer-events: auto;
+    opacity: 1;
+}
+
+#quizBox .quiz-item .quiz-link.inactive {
+    background: #94a3b8;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+#quizBox .quiz-item .quiz-toggle {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    transition: background 0.2s;
+    min-height: 32px;
+}
+
+#quizBox .quiz-item .quiz-toggle.activate {
+    background: #3b82f6;
+}
+
+#quizBox .quiz-item .quiz-toggle.activate:hover {
+    background: #2563eb;
+}
+
+#quizBox .quiz-item .quiz-toggle.deactivate {
+    background: #ef4444;
+}
+
+#quizBox .quiz-item .quiz-toggle.deactivate:hover {
+    background: #dc2626;
+}
+
+#quizBox .quiz-item .quiz-url {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+#quizBox .quiz-item .quiz-url span {
+    color: #3b82f6;
+}
+
+body.keyboard-open {
+    align-items: flex-start;
+    padding-top: env(safe-area-inset-top, 5px);
+}
+
+body.keyboard-open.chat-active .box {
+    height: 50vh;
+    max-height: 50vh;
+    min-height: 280px;
+    margin-top: 5vh;
+    border-radius: 12px;
+    transform: none;
+}
+
+body.keyboard-open.profile-active .box {
+    height: 65vh;
+    max-height: 65vh;
+    min-height: 320px;
+    margin-top: 3vh;
+    border-radius: 12px;
+    transform: none;
+}
+
+@media (max-width: 480px) {
+    .box {
+        padding: 8px;
+        height: 92vh;
+        max-height: 92vh;
+        min-height: 500px;
+        border-radius: 0;
+    }
+
+    body.keyboard-open.chat-active .box {
+        height: 45vh;
+        max-height: 45vh;
+        min-height: 200px;
+        margin-top: 5vh;
+        border-radius: 12px;
+    }
+
+    body.keyboard-open.profile-active .box {
+        height: 55vh;
+        max-height: 55vh;
+        min-height: 250px;
+        margin-top: 4vh;
+        border-radius: 12px;
+    }
+
+    .buttons-row button {
+        font-size: 9px;
+        padding: 3px 6px;
+        min-width: 38px;
+        min-height: 28px;
+    }
+
+    .userHeader {
+        min-height: 38px;
+        padding-bottom: 2px;
+        margin-bottom: 2px;
+    }
+
+    #userImg {
+        width: 34px;
+        height: 34px;
+    }
+
+    #usersIcon {
+        font-size: 16px;
+        left: 10px;
+    }
+
+    .userHeader h3 {
+        font-size: 13px;
+        padding-top: 2px;
+    }
+
+    .chatBox .input-row input,
+    #mafiaChatBox .input-row input {
+        font-size: 16px;
+        padding: 8px 10px;
+        min-height: 40px;
+    }
+
+    .chatBox .input-row button,
+    #mafiaChatBox .input-row button {
+        font-size: 13px;
+        padding: 8px 12px;
+        min-height: 40px;
+        min-width: 40px;
+    }
+
+    #profileBox img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 380px) {
+    .buttons-row button {
+        font-size: 8px;
+        padding: 2px 5px;
+        min-width: 32px;
+        min-height: 24px;
+    }
+
+    .box {
+        padding: 4px;
+    }
+
+    body.keyboard-open.chat-active .box {
+        height: 40vh;
+        max-height: 40vh;
+        min-height: 150px;
+        margin-top: 5vh;
+    }
+
+    body.keyboard-open.profile-active .box {
+        height: 50vh;
+        max-height: 50vh;
+        min-height: 180px;
+        margin-top: 4vh;
+    }
+}
+
+@supports (padding: max(0px)) {
+    .box {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-top: max(12px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+}

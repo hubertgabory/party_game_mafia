@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "user_name": "example_user",
+    "password": "example_password",
+    "img": "default.jpg",
+    "role": "user",
+    "points": 0,
+    "achievements": [],
+    "description": "Example user"
+  }
+]
