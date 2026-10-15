@@ -32,7 +32,6 @@ A lightweight, mobile-friendly web application for playing **Mafia** and organiz
 - **Real-time general chat** for all alive players (WebSocket-based)
 - **Private Mafia chat** — only accessible to Mafia members and admins
 - Persistent message history stored in JSON files
-- Auto-scroll, keyboard-aware input, mobile-first design
 
 ### 🗳️ Voting System
 - **Citizen voting** — all alive players vote to eliminate a suspect
@@ -57,7 +56,7 @@ A lightweight, mobile-friendly web application for playing **Mafia** and organiz
 
 ### 👑 Admin Panel
 - View all users with points and roles
-- Add/subtract points per user (bulk save)
+- Add/subtract points per user
 - Change roles on the fly
 - Clear elimination history
 - Manage quizzes
@@ -74,7 +73,6 @@ A lightweight, mobile-friendly web application for playing **Mafia** and organiz
 - Responsive layout with `100dvh` viewport handling
 - Keyboard-aware resizing (chat stays visible when typing)
 - Safe-area insets for notched devices (iPhone X+)
-- Touch-friendly buttons (min 44×44 px targets)
 
 ---
 
@@ -148,9 +146,10 @@ A lightweight, mobile-friendly web application for playing **Mafia** and organiz
 ## 📦 Requirements
 
 - **Python** 3.10 or newer
-- **pip** (Python package manager)
-- A modern web browser (Chrome, Firefox, Safari, Edge)
-- _(Optional)_ A reverse proxy (nginx, Caddy) for HTTPS in production
+- **fastapi**>=0.110.0
+- **uvicorn**[standard]>=0.27.0
+- **pydantic**>=2.0.0
+- **websockets**>=12.0.0
 
 ---
 
@@ -229,9 +228,9 @@ MAX_USERS=35
 MAFIA_VOTE_COOLDOWN_SECONDS=3600
 CITIZEN_VOTE_COOLDOWN_SECONDS=1800
 MAX_HISTORY=100
-QUIZ1_URL=https://kahoot.it/quiz1
-QUIZ2_URL=https://kahoot.it/quiz2
-QUIZ3_URL=https://kahoot.it/quiz3
+QUIZ1_URL=https://example.it/quiz1
+QUIZ2_URL=https://example.it/quiz2
+QUIZ3_URL=https://example.it/quiz3
 ```
 
 ---
@@ -256,24 +255,6 @@ uvicorn main:app --host 0.0.0.0 --port 8080 --workers 1
 
 > ⚠️ **Important:** The app uses **in-memory state** (cooldowns, WebSocket connections) and a **background thread** for vote monitoring. Run with **a single worker** (`--workers 1`). To scale horizontally, you'd need to move state to Redis and the monitor to a separate process.
 
-### Behind a reverse proxy
-
-Make sure your proxy forwards WebSocket upgrade headers:
-
-**nginx example:**
-
-```nginx
-location / {
-    proxy_pass http://127.0.0.1:8080;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-}
-```
-
----
 
 ## 📁 Project Structure
 
@@ -531,51 +512,6 @@ This app is designed for **small, trusted groups** (up to 35 users). It is **not
 - 🔴 **No CSRF protection**
 - 🔴 **Rate limiting is per-IP, in-memory** — resets on restart
 
-**For production use, you should add:**
-- Password hashing (bcrypt/argon2)
-- JWT or session-based authentication
-- HTTPS via Let's Encrypt
-- Proper CORS and TrustedHost restrictions
-- Persistent rate limiting (Redis)
-
----
-
-## 🐛 Troubleshooting
-
-### Port already in use
-
-```bash
-# Change port in .env
-PORT=8081
-```
-
-### WebSocket won't connect
-
-- Ensure your reverse proxy forwards `Upgrade` and `Connection` headers.
-- If using HTTPS, WebSocket should be `wss://` — the client code auto-replaces `http` → `ws`, but you may need `https` → `wss` (adjust `WS_API` in `script.js` if needed).
-
-### JSON file corrupted
-
-The backend auto-creates a `.bak` backup and resets the file if it can't be parsed. Check `app.log` for details.
-
-### Votes not being processed
-
-- The vote monitor runs every **60 seconds** in a background thread.
-- Check `app.log` for `[MAFIA]` or `[CITIZENS]` entries.
-- Ensure the server was started with `python main.py` (not `uvicorn main:app` directly, which skips `start_monitor()`).
-
-### Can't login — "Maximum users reached"
-
-Increase `MAX_USERS` in `.env` and restart, or delete unused accounts via `DELETE /user_name/{name}`.
-
-### Unicode errors in logs
-
-The app forces UTF-8 on `stdout`/`stderr` at startup. If issues persist on Windows, run:
-
-```bash
-chcp 65001
-```
-
 ---
 
 ## 📄 License
@@ -587,8 +523,7 @@ This project is provided as-is for educational and personal use.
 ## 🙏 Acknowledgments
 
 - Built with [FastAPI](https://fastapi.tiangolo.com/) and [Uvicorn](https://www.uvicorn.org/)
-- Inspired by classic party games like **Mafia** and **Werewolf**
-- Emoji icons from Unicode standard
+- Inspired by classic party games like **Mafia**
 
 ---
 
